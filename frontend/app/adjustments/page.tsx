@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import AdjustmentEditModal from "@/components/AdjustmentEditModal";
 import AdjustmentForm from "@/components/AdjustmentForm";
 import AdjustmentRow from "@/components/AdjustmentRow";
 import ErrorBanner from "@/components/ErrorBanner";
 import Pagination from "@/components/Pagination";
+import type { Adjustment } from "@/lib/types";
 import { useAdjustmentsStore } from "@/store/adjustments";
 import styles from "./page.module.css";
 
 export default function AdjustmentsPage() {
   const { items, page, total, limit, loading, error, load } = useAdjustmentsStore();
+  const [editing, setEditing] = useState<Adjustment | null>(null);
 
   useEffect(() => {
     load(1);
@@ -43,7 +46,7 @@ export default function AdjustmentsPage() {
             </thead>
             <tbody>
               {items.map((a) => (
-                <AdjustmentRow key={a.id} adjustment={a} />
+                <AdjustmentRow key={a.id} adjustment={a} onEdit={setEditing} />
               ))}
             </tbody>
           </table>
@@ -54,6 +57,7 @@ export default function AdjustmentsPage() {
         <p className="empty">No adjustments yet. Add one above to change a product&apos;s stock.</p>
       )}
       <Pagination page={page} total={total} limit={limit} disabled={loading} onChange={load} />
+      {editing && <AdjustmentEditModal adjustment={editing} onClose={() => setEditing(null)} />}
     </>
   );
 }

@@ -56,15 +56,20 @@ test("validates empty and zero quantity on the client", async ({ page }) => {
   expect(requests).toBe(0);
 });
 
-test("edits a row quantity and rejects an uncovered edit", async ({ page, request }) => {
+test("edits a row quantity in a modal and rejects an uncovered edit", async ({ page, request }) => {
   const sku = `${uniquePrefix()}C`;
   await createProduct(request, sku, 10);
   const plus = await adjust(request, sku, 5);
   await page.goto("/adjustments");
   const row = page.getByRole("row", { name: new RegExp(`^${plus.id} `) });
   await row.getByRole("button", { name: "Edit" }).click();
-  await page.getByLabel(`Quantity for adjustment ${plus.id}`).fill("3");
-  await row.getByRole("button", { name: "Save" }).click();
+  const dialog = page.getByRole("dialog", { name: `Edit adjustment #${plus.id}` });
+  await expect(dialog).toContainText(`Product ${sku}`);
+  await expect(dialog.getByLabel("SKU")).toHaveValue(sku);
+  await expect(dialog.getByLabel("Quantity")).toHaveValue("5");
+  await dialog.getByLabel("Quantity").fill("3");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog).toBeHidden();
   await expect(row.getByText("+3")).toBeVisible();
   expect((await getProduct(request, sku)).stock).toBe(3);
 
@@ -72,10 +77,33 @@ test("edits a row quantity and rejects an uncovered edit", async ({ page, reques
   await page.reload();
   const minusRow = page.getByRole("row", { name: new RegExp(`^${minus.id} `) });
   await minusRow.getByRole("button", { name: "Edit" }).click();
-  await page.getByLabel(`Quantity for adjustment ${minus.id}`).fill("-10");
-  await minusRow.getByRole("button", { name: "Save" }).click();
-  await expect(alerts(page)).toContainText("Insufficient stock");
+  const minusDialog = page.getByRole("dialog", { name: `Edit adjustment #${minus.id}` });
+  await minusDialog.getByLabel("Quantity").fill("-10");
+  await minusDialog.getByRole("button", { name: "Save" }).click();
+  await expect(minusDialog.getByRole("alert")).toContainText("Insufficient stock");
+  await expect(minusDialog.getByLabel("Quantity")).toHaveAttribute("aria-describedby", /error/);
   expect((await getProduct(request, sku)).stock).toBe(1);
+});
+
+test("edit modal validates on the client and Escape discards changes", async ({ page, request }) => {
+  const sku = `${uniquePrefix()}V`;
+  await createProduct(request, sku, 10);
+  const plus = await adjust(request, sku, 5);
+  await page.goto("/adjustments");
+  const row = page.getByRole("row", { name: new RegExp(`^${plus.id} `) });
+  await row.getByRole("button", { name: "Edit" }).click();
+  const dialog = page.getByRole("dialog", { name: `Edit adjustment #${plus.id}` });
+  await dialog.getByLabel("Quantity").fill("0");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("Quantity must be a non-zero whole number.");
+  await dialog.getByLabel("SKU").fill("");
+  await dialog.getByLabel("Quantity").fill("");
+  await dialog.getByRole("button", { name: "Save" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("SKU and quantity are required.");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(row.getByText("+5")).toBeVisible();
+  expect((await getProduct(request, sku)).stock).toBe(5);
 });
 
 test("deleting a consumed stock-in fails, deleting the stock-out succeeds", async ({ page, request }) => {

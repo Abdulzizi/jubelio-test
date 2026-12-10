@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { checkAdjustment } from "@/lib/adjustment";
 import { errorMessage } from "@/lib/api";
 import { useAdjustmentsStore } from "@/store/adjustments";
 import styles from "./AdjustmentForm.module.css";
@@ -22,22 +23,17 @@ export default function AdjustmentForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const n = Number(qty);
-    if (!sku.trim() || qty.trim() === "") {
-      setInvalid([...(sku.trim() ? [] : ["sku"]), ...(qty.trim() ? [] : ["qty"])]);
-      setError("SKU and quantity are required.");
-      return;
-    }
-    if (!Number.isInteger(n) || n === 0) {
-      setInvalid(["qty"]);
-      setError("Quantity must be a non-zero whole number.");
+    const check = checkAdjustment(sku, qty);
+    if (!check.ok) {
+      setInvalid(check.invalid);
+      setError(check.error);
       return;
     }
     setInvalid([]);
     setError(null);
     setBusy(true);
     try {
-      await create({ sku: sku.trim(), qty: n });
+      await create(check.value);
       setSku("");
       setQty("");
     } catch (err) {
