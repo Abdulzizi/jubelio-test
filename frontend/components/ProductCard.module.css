@@ -21,6 +21,7 @@
 }
 
 .info {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -28,8 +29,13 @@
 }
 
 .title {
+  display: -webkit-box;
+  overflow: hidden;
   font-weight: 600;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .sku {
@@ -43,7 +49,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-top: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-1);
 }
 
 .price {
@@ -137,5 +144,6 @@
 
   .row {
     flex-wrap: wrap;
+    margin-top: 0;
   }
 }

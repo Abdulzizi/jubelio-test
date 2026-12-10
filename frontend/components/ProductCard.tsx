@@ -16,7 +16,9 @@ export default function ProductCard({ product, onOpen }: Props) {
         <ProductImage src={product.image} alt="" />
       </span>
       <span className={styles.info}>
-        <span className={styles.title}>{product.title}</span>
+        <span className={styles.title} title={product.title}>
+          {product.title}
+        </span>
         <span className={styles.sku}>SKU {product.sku}</span>
         <span className={styles.row}>
           <span className={styles.price}>{money(product.price)}</span>
