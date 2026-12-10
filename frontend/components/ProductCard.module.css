@@ -10,11 +10,14 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
 }
 
 .card:hover {
-  border-color: var(--primary);
+  border-color: var(--accent);
+}
+
+.card:active {
+  background: var(--press);
 }
 
 .info {
@@ -49,7 +52,8 @@
 
 .badge {
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
   background: var(--success-bg);
   color: var(--success);
   font-size: 0.75rem;

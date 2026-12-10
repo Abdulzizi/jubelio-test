@@ -16,11 +16,15 @@
 .current {
   background: var(--primary);
   border-color: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .current:hover:not(:disabled) {
-  background: var(--primary);
+  background: var(--primary-hover);
+}
+
+.current:active:not(:disabled) {
+  background: var(--primary-active);
 }
 
 .gap {
