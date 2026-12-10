@@ -1,44 +1,71 @@
 .form {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title title title"
+    "sku qty submit"
+    ". hint ."
+    "error error error";
+  align-items: start;
+  column-gap: var(--space-3);
   padding: var(--space-3);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
 }
 
-.form .field {
-  flex: 1 1 160px;
+.form :global(.field) {
   margin: 0;
 }
 
 .title {
-  flex: 1 1 100%;
+  grid-area: title;
+  margin-bottom: var(--space-3);
   font-size: 1.0625rem;
 }
 
+.sku {
+  grid-area: sku;
+}
+
+.qty {
+  grid-area: qty;
+}
+
+.hint {
+  grid-area: hint;
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+}
+
 .submit {
-  flex: 0 0 auto;
-  margin-top: calc(0.875rem * 1.5 + var(--space-1));
+  grid-area: submit;
+  align-self: end;
 }
 
 .error {
-  flex: 1 1 100%;
+  grid-area: error;
+  margin-top: var(--space-3);
 }
 
 @media (max-width: 40rem) {
   .form {
-    flex-direction: column;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "sku"
+      "qty"
+      "hint"
+      "submit"
+      "error";
   }
 
-  .form .field {
-    flex: none;
+  .form .sku {
+    margin-bottom: var(--space-3);
   }
 
   .submit {
-    margin-top: 0;
+    align-self: stretch;
+    margin-top: var(--space-3);
   }
 }

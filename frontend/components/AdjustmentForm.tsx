@@ -52,7 +52,7 @@ export default function AdjustmentForm() {
       <h2 id={titleId} className={styles.title}>
         New adjustment
       </h2>
-      <div className="field">
+      <div className={`field ${styles.sku}`}>
         <label htmlFor={skuId}>SKU</label>
         <input
           id={skuId}
@@ -68,7 +68,7 @@ export default function AdjustmentForm() {
           aria-describedby={error ? errorId : undefined}
         />
       </div>
-      <div className="field">
+      <div className={`field ${styles.qty}`}>
         <label htmlFor={qtyId}>Quantity</label>
         <input
           id={qtyId}
@@ -83,10 +83,10 @@ export default function AdjustmentForm() {
           aria-invalid={bad("qty")}
           aria-describedby={error ? `${hintId} ${errorId}` : hintId}
         />
-        <span id={hintId} className="hint">
-          Use a negative number to remove stock.
-        </span>
       </div>
+      <span id={hintId} className={`hint ${styles.hint}`}>
+        Use a negative number to remove stock.
+      </span>
       <button type="submit" className={`btn btn-primary ${styles.submit}`} disabled={busy}>
         {busy ? "Adding…" : "Add adjustment"}
       </button>
