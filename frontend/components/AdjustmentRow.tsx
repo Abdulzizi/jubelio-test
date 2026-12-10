@@ -57,7 +57,7 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
   return (
     <>
       <tr>
-        <td data-label="ID">
+        <td data-cell="id">
           {adjustment.id}
         </td>
         <td data-label="SKU">

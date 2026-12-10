@@ -1,7 +1,7 @@
 .form {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3);
   border: 1px solid var(--border);
@@ -21,6 +21,7 @@
 
 .submit {
   flex: 0 0 auto;
+  margin-top: calc(0.875rem * 1.5 + var(--space-1));
 }
 
 .error {
@@ -35,5 +36,9 @@
 
   .form .field {
     flex: none;
+  }
+
+  .submit {
+    margin-top: 0;
   }
 }

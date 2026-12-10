@@ -38,11 +38,11 @@
 }
 
 .table td:nth-child(2),
-.table td:last-child {
+.table td[data-cell="actions"] {
   white-space: nowrap;
 }
 
-.table td:last-child :global(.actions) {
+.table td[data-cell="actions"] :global(.actions) {
   flex-wrap: nowrap;
 }
 
@@ -99,13 +99,19 @@
     overflow-wrap: anywhere;
   }
 
-  .table td[data-label]::before {
+  .table td[data-label]::before,
+  .table td[data-cell="id"]::after {
     flex: none;
     content: attr(data-label);
     color: var(--muted);
     font-size: 0.8125rem;
     font-weight: 600;
     text-align: left;
+  }
+
+  .table td[data-cell="id"]::after {
+    content: "ID";
+    order: -1;
   }
 
   .table td[data-cell="actions"] {
