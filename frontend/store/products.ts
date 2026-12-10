@@ -19,7 +19,7 @@ interface ProductsState {
   create: (input: ProductCreate) => Promise<Product>;
   update: (sku: string, input: ProductUpdate) => Promise<Product>;
   remove: (sku: string) => Promise<void>;
-  importProducts: () => Promise<ImportResult | null>;
+  importProducts: () => Promise<ImportResult>;
 }
 
 export const useProductsStore = create<ProductsState>((set, get) => ({
@@ -92,8 +92,8 @@ export const useProductsStore = create<ProductsState>((set, get) => ({
       await get().loadMore();
       return result;
     } catch (e) {
-      set({ importing: false, error: api.errorMessage(e) });
-      return null;
+      set({ importing: false });
+      throw e;
     }
   },
 }));

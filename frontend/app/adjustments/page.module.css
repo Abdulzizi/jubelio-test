@@ -127,16 +127,4 @@
   .table td[data-cell="actions"] :global(.btn) {
     flex: 1 1 0;
   }
-
-  .table tbody tr[data-error] {
-    margin: calc(var(--space-2) * -1) 0 var(--space-3);
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-
-  .table tr[data-error] td {
-    display: block;
-    padding: 0;
-  }
 }

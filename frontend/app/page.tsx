@@ -6,14 +6,16 @@ import ProductCard from "@/components/ProductCard";
 import ProductCardSkeleton from "@/components/ProductCardSkeleton";
 import ProductDetailModal from "@/components/ProductDetailModal";
 import ProductFormModal from "@/components/ProductFormModal";
+import { errorMessage } from "@/lib/api";
 import { useProductsStore } from "@/store/products";
+import { useToastsStore } from "@/store/toasts";
 import styles from "./page.module.css";
 
 export default function ProductsPage() {
   const { items, total, loading, error, moreError, hasMore, importing, loadMore, reset, importProducts } = useProductsStore();
   const [selected, setSelected] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
+  const push = useToastsStore((s) => s.push);
   const sentinel = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -36,9 +38,12 @@ export default function ProductsPage() {
   }, [loading, hasMore, error, moreError, items.length, loadMore]);
 
   async function onImport() {
-    setNotice(null);
-    const result = await importProducts();
-    if (result) setNotice(`Imported ${result.inserted} new products, ${result.skipped} skipped`);
+    try {
+      const result = await importProducts();
+      push({ kind: "success", message: `Imported ${result.inserted} new products, ${result.skipped} skipped` });
+    } catch (e) {
+      push({ kind: "error", message: errorMessage(e) });
+    }
   }
 
   function backToTop() {
@@ -63,15 +68,6 @@ export default function ProductsPage() {
           {importing ? "Importing…" : "Import from DummyJSON"}
         </button>
       </div>
-
-      {notice && (
-        <div className="notice" role="status">
-          <span>{notice}</span>
-          <button type="button" className="btn btn-sm" onClick={() => setNotice(null)}>
-            Dismiss
-          </button>
-        </div>
-      )}
 
       {error && (
         <div className={styles.banner}>

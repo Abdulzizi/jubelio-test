@@ -1,13 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { checkAdjustment } from "@/lib/adjustment";
 import { errorMessage } from "@/lib/api";
 import { useAdjustmentsStore } from "@/store/adjustments";
+import { useToastsStore } from "@/store/toasts";
 import styles from "./AdjustmentForm.module.css";
 
 export default function AdjustmentForm() {
   const create = useAdjustmentsStore((s) => s.create);
+  const push = useToastsStore((s) => s.push);
+  const skuInput = useRef<HTMLInputElement>(null);
   const [sku, setSku] = useState("");
   const [qty, setQty] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -34,8 +37,13 @@ export default function AdjustmentForm() {
     setBusy(true);
     try {
       await create(check.value);
+      push({
+        kind: "success",
+        message: `Added ${check.value.qty > 0 ? "+" : ""}${check.value.qty} to ${check.value.sku}`,
+      });
       setSku("");
       setQty("");
+      skuInput.current?.focus();
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -51,6 +59,7 @@ export default function AdjustmentForm() {
       <div className={`field ${styles.sku}`}>
         <label htmlFor={skuId}>SKU</label>
         <input
+          ref={skuInput}
           id={skuId}
           className="input"
           name="sku"

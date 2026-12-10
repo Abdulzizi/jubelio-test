@@ -24,6 +24,9 @@ test("adds a positive adjustment", async ({ page, request }) => {
   await expect(row).toBeVisible();
   await expect(row.getByText("+5")).toBeVisible();
   await expect(row.getByText("$62.50")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText(`Added +5 to ${sku}`);
+  await expect(page.getByLabel("SKU", { exact: true })).toBeFocused();
+  await expect(page.getByLabel("SKU", { exact: true })).toHaveValue("");
   expect((await getProduct(request, sku)).stock).toBe(5);
 });
 
@@ -70,6 +73,7 @@ test("edits a row quantity in a modal and rejects an uncovered edit", async ({ p
   await dialog.getByLabel("Quantity").fill("3");
   await dialog.getByRole("button", { name: "Save" }).click();
   await expect(dialog).toBeHidden();
+  await expect(page.getByRole("status")).toContainText(`Updated adjustment #${plus.id}`);
   await expect(row.getByText("+3")).toBeVisible();
   expect((await getProduct(request, sku)).stock).toBe(3);
 
@@ -122,6 +126,7 @@ test("deleting a consumed stock-in fails, deleting the stock-out succeeds", asyn
   const minusRow = page.getByRole("row", { name: new RegExp(`^${minus.id} `) });
   await minusRow.getByRole("button", { name: "Delete" }).click();
   await expect(minusRow).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText(`Deleted adjustment #${minus.id}`);
   expect((await getProduct(request, sku)).stock).toBe(5);
 });
 

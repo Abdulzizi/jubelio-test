@@ -5,6 +5,7 @@ import { checkAdjustment } from "@/lib/adjustment";
 import { errorMessage } from "@/lib/api";
 import type { Adjustment } from "@/lib/types";
 import { useAdjustmentsStore } from "@/store/adjustments";
+import { useToastsStore } from "@/store/toasts";
 import Modal from "./Modal";
 import styles from "./AdjustmentEditModal.module.css";
 
@@ -15,6 +16,7 @@ interface Props {
 
 export default function AdjustmentEditModal({ adjustment, onClose }: Props) {
   const update = useAdjustmentsStore((s) => s.update);
+  const push = useToastsStore((s) => s.push);
   const [sku, setSku] = useState(adjustment.sku);
   const [qty, setQty] = useState(String(adjustment.qty));
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +42,7 @@ export default function AdjustmentEditModal({ adjustment, onClose }: Props) {
     setBusy(true);
     try {
       await update(adjustment.id, check.value);
+      push({ kind: "success", message: `Updated adjustment #${adjustment.id}` });
       onClose();
     } catch (err) {
       setError(errorMessage(err));

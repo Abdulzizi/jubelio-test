@@ -87,6 +87,7 @@ test("adds a product and surfaces duplicate SKU conflict", async ({ page }) => {
 
   const first = await fill();
   await expect(first).toBeHidden();
+  await expect(page.getByRole("status")).toContainText(`Added product ${sku}`);
   await expect(page.getByRole("button", { name: /Brand New Thing/ })).toBeVisible();
 
   const second = await fill();
@@ -106,6 +107,7 @@ test("edits a product title and price with read-only SKU", async ({ page, reques
   await dialog.getByLabel("Price (USD)").fill("42.00");
   await dialog.getByRole("button", { name: "Save changes" }).click();
   await expect(dialog.getByText("$42.00")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText(`Saved changes to ${sku}`);
   await page.keyboard.press("Escape");
   const card = page.getByRole("button", { name: /Fresh Title/ });
   await expect(card).toBeVisible();
@@ -124,6 +126,7 @@ test("deleting a product removes its card and adjustments", async ({ page, reque
   await page.getByRole("button", { name: "Delete" }).click();
   await page.getByRole("button", { name: "Confirm delete" }).click();
   await expect(page.getByRole("button", { name: /Doomed Item/ })).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText(`Deleted ${sku} and its adjustments`);
   const after = await listAdjustments(request);
   expect(after.total).toBe(0);
   expect(after.data.filter((a) => a.sku === sku)).toHaveLength(0);
@@ -162,4 +165,11 @@ test("shows an inline error with Try again when the next page fails", async ({ p
   await expect(cards).toHaveCount(12);
   await page.getByRole("button", { name: "Back to top" }).click();
   await expect(page.getByRole("heading", { name: "Products" })).toBeFocused();
+});
+
+test("a failed import shows an error toast", async ({ page }) => {
+  await page.route(/\/products\/import$/, (route) => route.abort());
+  await page.goto("/");
+  await page.getByRole("button", { name: "Import from DummyJSON" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toContainText("Cannot reach the API");
 });

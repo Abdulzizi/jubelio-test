@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
+import Toaster from "@/components/Toaster";
 import styles from "./layout.module.css";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <main id="main" className="container">{children}</main>
+        <Toaster />
       </body>
     </html>
   );

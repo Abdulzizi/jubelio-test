@@ -4,6 +4,7 @@ import { useState } from "react";
 import { errorMessage } from "@/lib/api";
 import { money } from "@/lib/format";
 import { useProductsStore } from "@/store/products";
+import { useToastsStore } from "@/store/toasts";
 import Modal from "./Modal";
 import ProductForm from "./ProductForm";
 import ProductImage from "./ProductImage";
@@ -21,6 +22,7 @@ export default function ProductDetailModal({ sku, onClose }: Props) {
   const product = useProductsStore((s) => s.items.find((p) => p.sku === sku));
   const update = useProductsStore((s) => s.update);
   const remove = useProductsStore((s) => s.remove);
+  const push = useToastsStore((s) => s.push);
   const [mode, setMode] = useState<Mode>("view");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -32,6 +34,7 @@ export default function ProductDetailModal({ sku, onClose }: Props) {
     setError(null);
     try {
       await remove(sku);
+      push({ kind: "success", message: `Deleted ${sku} and its adjustments` });
       onClose();
     } catch (e) {
       setError(errorMessage(e));
@@ -54,6 +57,7 @@ export default function ProductDetailModal({ sku, onClose }: Props) {
               price: v.price,
               description: v.description || null,
             });
+            push({ kind: "success", message: `Saved changes to ${sku}` });
             setMode("view");
           }}
         />
