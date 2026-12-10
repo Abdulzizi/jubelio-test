@@ -29,6 +29,7 @@ export default function AdjustmentsPage() {
       {items.length > 0 && (
         <div className={styles.wrapper}>
           <table className={styles.table}>
+            <caption className="sr-only">Stock adjustments</caption>
             <thead>
               <tr>
                 <th scope="col">ID</th>

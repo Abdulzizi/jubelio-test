@@ -121,6 +121,9 @@ button:disabled {
   top: var(--space-2);
   left: var(--space-2);
   z-index: 200;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius);
   background: var(--surface);

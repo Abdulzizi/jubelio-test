@@ -56,8 +56,10 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
   return (
     <>
       <tr>
-        <td>{adjustment.id}</td>
-        <td>
+        <td data-label="ID">
+          {adjustment.id}
+        </td>
+        <td data-label="SKU">
           {editing ? (
             <input
               className={`input ${styles.edit}`}
@@ -69,8 +71,10 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
             adjustment.sku
           )}
         </td>
-        <td>{adjustment.product_title}</td>
-        <td className={styles.num}>
+        <td data-label="Product">
+          {adjustment.product_title}
+        </td>
+        <td className={styles.num} data-label="Qty">
           {editing ? (
             <input
               className={`input ${styles.edit}`}
@@ -86,9 +90,13 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
             </span>
           )}
         </td>
-        <td className={styles.num}>{money(adjustment.amount)}</td>
-        <td className={styles.num}>{dateTime(adjustment.created_at)}</td>
-        <td>
+        <td className={styles.num} data-label="Amount">
+          {money(adjustment.amount)}
+        </td>
+        <td className={styles.when} data-label="Created">
+          {dateTime(adjustment.created_at)}
+        </td>
+        <td data-cell="actions">
           <div className="actions">
             {editing ? (
               <>
@@ -113,7 +121,7 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
         </td>
       </tr>
       {error && (
-        <tr>
+        <tr data-error>
           <td colSpan={7} className={styles.errorCell}>
             <div className="alert" role="alert">
               {error}
