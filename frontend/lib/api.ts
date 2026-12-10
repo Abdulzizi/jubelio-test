@@ -26,7 +26,7 @@ export class ApiError extends Error {
 }
 
 export function errorMessage(e: unknown): string {
-  return e instanceof Error ? e.message : "Something went wrong";
+  return e instanceof Error ? e.message : "Unexpected error. Try again.";
 }
 
 async function request<T>(path: string, method = "GET", body?: unknown): Promise<T> {
@@ -38,7 +38,7 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, "NETWORK_ERROR", `Cannot reach the API at ${API_URL}`);
+    throw new ApiError(0, "NETWORK_ERROR", `Cannot reach the API at ${API_URL}. Check that the backend is running, then retry.`);
   }
   if (res.status === 204) return undefined as T;
   const payload = await res.json().catch(() => null);
