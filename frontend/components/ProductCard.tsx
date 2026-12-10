@@ -12,7 +12,9 @@ interface Props {
 export default function ProductCard({ product, onOpen }: Props) {
   return (
     <button type="button" className={styles.card} onClick={() => onOpen(product.sku)}>
-      <ProductImage src={product.image} alt="" />
+      <span className={styles.media}>
+        <ProductImage src={product.image} alt="" />
+      </span>
       <span className={styles.info}>
         <span className={styles.title}>{product.title}</span>
         <span className={styles.sku}>SKU {product.sku}</span>

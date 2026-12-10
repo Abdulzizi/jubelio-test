@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ErrorBanner from "@/components/ErrorBanner";
 import ProductCard from "@/components/ProductCard";
+import ProductCardSkeleton from "@/components/ProductCardSkeleton";
 import ProductDetailModal from "@/components/ProductDetailModal";
 import ProductFormModal from "@/components/ProductFormModal";
 import { useProductsStore } from "@/store/products";
@@ -66,20 +67,23 @@ export default function ProductsPage() {
         </div>
       )}
 
-      {items.length > 0 && (
-        <div className={styles.grid}>
+      {(items.length > 0 || loading) && (
+        <div className={styles.grid} aria-busy={loading}>
           {items.map((p) => (
             <ProductCard key={p.sku} product={p} onOpen={setSelected} />
           ))}
+          {loading && Array.from({ length: 8 }, (_, i) => <ProductCardSkeleton key={i} />)}
         </div>
       )}
 
       <div ref={sentinel} className={styles.sentinel} />
 
-      {loading && <p className="status">Loading…</p>}
+      <p className="sr-only" aria-live="polite">
+        {loading ? "Loading products" : ""}
+      </p>
       {!loading && !hasMore && !error && items.length > 0 && <p className="status">No more products</p>}
       {!loading && !hasMore && !error && items.length === 0 && (
-        <p className="empty">No products yet — import from DummyJSON or add one</p>
+        <p className="empty">No products yet. Import the DummyJSON catalog or add one with Add product.</p>
       )}
 
       {selected && <ProductDetailModal sku={selected} onClose={() => setSelected(null)} />}
