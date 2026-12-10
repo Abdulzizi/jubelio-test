@@ -1,0 +1,23 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.form .field {
+  flex: 1 1 160px;
+  margin: 0;
+}
+
+.submit {
+  flex: 0 0 auto;
+}
+
+.error {
+  flex: 1 1 100%;
+}

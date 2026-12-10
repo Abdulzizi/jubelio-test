@@ -1,0 +1,22 @@
+.pos {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.neg {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.edit {
+  width: 100%;
+  min-width: 90px;
+}
+
+.errorCell {
+  padding: 0 12px 12px;
+}
+
+.num {
+  white-space: nowrap;
+}

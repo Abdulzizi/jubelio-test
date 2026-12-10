@@ -1,0 +1,30 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.current {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.current:hover:not(:disabled) {
+  background: var(--primary);
+}
+
+.gap {
+  padding: 0 var(--space-1);
+  align-self: center;
+  color: var(--muted);
+}
