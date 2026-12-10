@@ -15,8 +15,8 @@
   max-width: 560px;
   margin: auto;
   border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  border: 1px solid var(--edge);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
 }
 
@@ -50,11 +50,11 @@
   border: 0;
   border-radius: var(--radius);
   background: transparent;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .close:hover {
-  background: var(--bg);
+  background: var(--hover);
   color: var(--text);
 }
 

@@ -1,28 +1,32 @@
 :root {
-  color-scheme: light;
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --border: #dfe3e8;
-  --border-strong: #7d8796;
-  --text: #1c2430;
-  --muted: #566274;
-  --primary: #2457d6;
-  --primary-hover: #1b45ad;
-  --primary-active: #153a94;
-  --on-primary: #ffffff;
-  --accent: #2457d6;
-  --danger: #b42318;
-  --danger-solid: #b42318;
-  --danger-hover: #8f1b11;
-  --danger-active: #74160d;
-  --danger-bg: #fdecea;
-  --danger-border: #f5c2bd;
-  --success: #067647;
-  --success-bg: #e7f6ee;
-  --success-border: #b7e4cc;
-  --press: #e6e9ee;
-  --skeleton: #e6e9ee;
-  --overlay: rgba(20, 28, 40, 0.55);
+  color-scheme: light dark;
+  --bg: #f5f2ee;
+  --surface: #fdfbf8;
+  --surface-raised: #fffefd;
+  --border: #e3dfd9;
+  --border-strong: #8a857e;
+  --text: #221f19;
+  --text-muted: #5c574f;
+  --frame: #eee9e2;
+  --press: #eae6e0;
+  --skeleton: #eae6e0;
+  --edge: #e3dfd9;
+  --hover: #f5f2ee;
+  --input: #fffefd;
+  --primary: #006871;
+  --primary-hover: #005962;
+  --primary-active: #004a51;
+  --on-primary: #f8fdfd;
+  --accent: #006670;
+  --danger: #972620;
+  --danger-bg: #ffeae7;
+  --danger-solid: #a52a24;
+  --danger-hover: #8d1b17;
+  --danger-active: #751613;
+  --on-danger: #fefbfa;
+  --success: #215b2d;
+  --success-bg: #e2f4e3;
+  --overlay: rgba(34, 31, 25, 0.5);
   --radius: 8px;
   --radius-sm: 4px;
   --space-1: 4px;
@@ -36,30 +40,33 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    color-scheme: dark;
-    --bg: #0f1318;
-    --surface: #181d24;
-    --border: #2a323d;
-    --border-strong: #7a8595;
-    --text: #e8ecf2;
-    --muted: #a3adbb;
-    --primary: #3667e4;
-    --primary-hover: #2c58c8;
-    --primary-active: #2549a6;
-    --on-primary: #ffffff;
-    --accent: #8fb0ff;
-    --danger: #ff9a8f;
-    --danger-solid: #c8382b;
-    --danger-hover: #b32d21;
-    --danger-active: #9a251a;
-    --danger-bg: #3a1a17;
-    --danger-border: #6b2c26;
-    --success: #5fd39a;
-    --success-bg: #11301f;
-    --success-border: #1f5a3a;
-    --press: #232a34;
-    --skeleton: #232a34;
-    --overlay: rgba(0, 0, 0, 0.7);
+    --bg: #161310;
+    --surface: #1f1c19;
+    --surface-raised: #2a2723;
+    --border: #302d29;
+    --border-strong: #847f78;
+    --text: #ece7e1;
+    --text-muted: #b2ada6;
+    --frame: #33302b;
+    --press: #36322d;
+    --skeleton: #2e2b26;
+    --edge: transparent;
+    --hover: #2a2723;
+    --input: #161310;
+    --primary: #69bac3;
+    --primary-hover: #79cad3;
+    --primary-active: #5fa9b1;
+    --on-primary: #031a1c;
+    --accent: #71cfd9;
+    --danger: #f8a59a;
+    --danger-bg: #40201c;
+    --danger-solid: #d17e74;
+    --danger-hover: #e28e83;
+    --danger-active: #be7167;
+    --on-danger: #22110e;
+    --success: #97d6a0;
+    --success-bg: #17311c;
+    --overlay: rgba(8, 6, 4, 0.66);
   }
 }
 
@@ -178,7 +185,7 @@ button:disabled {
 }
 
 .btn:hover:not(:disabled) {
-  background: var(--bg);
+  background: var(--hover);
 }
 
 .btn:active:not(:disabled) {
@@ -207,7 +214,7 @@ button:disabled {
 .btn-danger {
   background: var(--danger-solid);
   border-color: var(--danger-solid);
-  color: var(--on-primary);
+  color: var(--on-danger);
 }
 
 .btn-danger:hover:not(:disabled) {
@@ -234,7 +241,7 @@ button:disabled {
 }
 
 .hint {
-  color: var(--muted);
+  color: var(--text-muted);
   font-weight: 400;
 }
 
@@ -244,7 +251,7 @@ button:disabled {
   padding: var(--space-1) 10px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--input);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
@@ -257,8 +264,8 @@ button:disabled {
 }
 
 .input[readonly] {
-  background: var(--bg);
-  color: var(--muted);
+  background: var(--surface);
+  color: var(--text-muted);
 }
 
 textarea.input {
@@ -268,7 +275,6 @@ textarea.input {
 
 .alert {
   padding: 10px var(--space-3);
-  border: 1px solid var(--danger-border);
   border-radius: var(--radius);
   background: var(--danger-bg);
   color: var(--danger);
@@ -282,20 +288,19 @@ textarea.input {
   gap: var(--space-3);
   margin-bottom: var(--space-3);
   padding: 10px var(--space-3);
-  border: 1px solid var(--success-border);
   border-radius: var(--radius);
   background: var(--success-bg);
   color: var(--success);
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .status {
   padding: var(--space-4) 0;
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .empty {
@@ -304,7 +309,7 @@ textarea.input {
   border-radius: var(--radius);
   background: var(--surface);
   text-align: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .actions {

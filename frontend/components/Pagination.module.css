@@ -47,5 +47,5 @@
 .gap {
   padding: 0 var(--space-1);
   align-self: center;
-  color: var(--muted);
+  color: var(--text-muted);
 }

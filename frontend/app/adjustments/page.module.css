@@ -1,7 +1,7 @@
 .wrapper {
   margin-top: var(--space-3);
   overflow-x: auto;
-  border: 1px solid var(--border);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -21,8 +21,8 @@
 }
 
 .table th {
-  background: var(--bg);
-  color: var(--muted);
+  background: var(--hover);
+  color: var(--text-muted);
   font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
@@ -83,7 +83,7 @@
   .table tbody tr {
     margin-bottom: var(--space-3);
     padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--border);
+    border: 1px solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
   }
@@ -103,7 +103,7 @@
   .table td[data-cell="id"]::after {
     flex: none;
     content: attr(data-label);
-    color: var(--muted);
+    color: var(--text-muted);
     font-size: 0.8125rem;
     font-weight: 600;
     text-align: left;
