@@ -12,7 +12,7 @@ function alerts(page: Page) {
 async function addViaForm(page: Page, sku: string, qty: string) {
   await page.getByLabel("SKU", { exact: true }).fill(sku);
   await page.getByLabel(/Quantity/).fill(qty);
-  await page.getByRole("button", { name: "Add", exact: true }).click();
+  await page.getByRole("button", { name: "Add adjustment" }).click();
 }
 
 test("adds a positive adjustment", async ({ page, request }) => {

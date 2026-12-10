@@ -14,10 +14,26 @@
   margin: 0;
 }
 
+.title {
+  flex: 1 1 100%;
+  font-size: 1.0625rem;
+}
+
 .submit {
   flex: 0 0 auto;
 }
 
 .error {
   flex: 1 1 100%;
+}
+
+@media (max-width: 40rem) {
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form .field {
+    flex: none;
+  }
 }

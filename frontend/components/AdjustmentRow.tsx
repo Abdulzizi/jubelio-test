@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { errorMessage } from "@/lib/api";
 import { dateTime, money } from "@/lib/format";
 import type { Adjustment } from "@/lib/types";
@@ -15,6 +15,7 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
   const [qty, setQty] = useState(String(adjustment.qty));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const errorId = useId();
 
   function startEdit() {
     setSku(adjustment.sku);
@@ -64,8 +65,14 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
             <input
               className={`input ${styles.edit}`}
               aria-label={`SKU for adjustment ${adjustment.id}`}
+              name="sku"
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              required
               value={sku}
               onChange={(e) => setSku(e.target.value)}
+              aria-describedby={error ? errorId : undefined}
             />
           ) : (
             adjustment.sku
@@ -81,8 +88,12 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
               type="number"
               step="1"
               aria-label={`Quantity for adjustment ${adjustment.id}`}
+              name="qty"
+              autoComplete="off"
+              required
               value={qty}
               onChange={(e) => setQty(e.target.value)}
+              aria-describedby={error ? errorId : undefined}
             />
           ) : (
             <span className={adjustment.qty > 0 ? styles.pos : styles.neg}>
@@ -123,7 +134,7 @@ export default function AdjustmentRow({ adjustment }: { adjustment: Adjustment }
       {error && (
         <tr data-error>
           <td colSpan={7} className={styles.errorCell}>
-            <div className="alert" role="alert">
+            <div id={errorId} className="alert" role="alert">
               {error}
             </div>
           </td>

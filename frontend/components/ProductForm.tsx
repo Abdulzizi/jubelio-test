@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { errorMessage } from "@/lib/api";
 
 export interface ProductValues {
@@ -26,19 +26,34 @@ export default function ProductForm({ initial, skuReadOnly, submitLabel, onSubmi
   const [price, setPrice] = useState(String(initial?.price ?? ""));
   const [description, setDescription] = useState(String(initial?.description ?? ""));
   const [error, setError] = useState<string | null>(null);
+  const [invalid, setInvalid] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
+  const errorId = useId();
+  const bad = (name: string) => (invalid.includes(name) ? true : undefined);
+  const describedBy = error ? errorId : undefined;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const numeric = Number(price);
-    if (!sku.trim() || !title.trim() || !image.trim() || price.trim() === "") {
+    const missing = [
+      ["sku", sku],
+      ["title", title],
+      ["image", image],
+      ["price", price],
+    ]
+      .filter(([, value]) => value.trim() === "")
+      .map(([name]) => name);
+    if (missing.length > 0) {
+      setInvalid(missing);
       setError("SKU, title, image URL and price are required.");
       return;
     }
     if (!Number.isFinite(numeric) || numeric < 0) {
+      setInvalid(["price"]);
       setError("Price must be a number of 0 or more.");
       return;
     }
+    setInvalid([]);
     setError(null);
     setBusy(true);
     try {
@@ -61,39 +76,71 @@ export default function ProductForm({ initial, skuReadOnly, submitLabel, onSubmi
         SKU
         <input
           className="input"
+          name="sku"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
           value={sku}
           onChange={(e) => setSku(e.target.value)}
           readOnly={skuReadOnly}
           required
+          aria-invalid={bad("sku")}
+          aria-describedby={describedBy}
         />
       </label>
       <label className="field">
         Title
-        <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} required />
+        <input
+          className="input"
+          name="title"
+          autoComplete="off"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+          aria-invalid={bad("title")}
+          aria-describedby={describedBy}
+        />
       </label>
       <label className="field">
         Image URL
-        <input className="input" type="url" value={image} onChange={(e) => setImage(e.target.value)} required />
+        <input
+          className="input"
+          type="url"
+          name="image"
+          autoComplete="off"
+          spellCheck={false}
+          value={image}
+          onChange={(e) => setImage(e.target.value)}
+          required
+          aria-invalid={bad("image")}
+          aria-describedby={describedBy}
+        />
       </label>
       <label className="field">
         Price (USD)
         <input
           className="input"
           type="number"
+          name="price"
+          autoComplete="off"
           inputMode="decimal"
           min="0"
           step="0.01"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
           required
+          aria-invalid={bad("price")}
+          aria-describedby={describedBy}
         />
       </label>
       <label className="field">
-        Description
-        <textarea className="input" value={description} onChange={(e) => setDescription(e.target.value)} />
+        <span>
+          Description <span className="hint">(optional)</span>
+        </span>
+        <textarea className="input" name="description" autoComplete="off" value={description} onChange={(e) => setDescription(e.target.value)} />
       </label>
       {error && (
-        <div className="alert alert-block" role="alert">
+        <div id={errorId} className="alert alert-block" role="alert">
           {error}
         </div>
       )}
