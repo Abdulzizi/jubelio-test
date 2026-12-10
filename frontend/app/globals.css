@@ -153,6 +153,12 @@ button:disabled {
   margin-bottom: var(--space-1);
 }
 
+@media (max-width: 40rem) {
+  .toolbar .btn {
+    flex: 1 1 auto;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

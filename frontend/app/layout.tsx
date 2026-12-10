@@ -12,13 +12,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <header className={styles.header}>
           <div className={styles.inner}>
             <span className={styles.brand}>Stock Manager</span>
             <Nav />
           </div>
         </header>
-        <main className="container">{children}</main>
+        <main id="main" className="container">{children}</main>
       </body>
     </html>
   );

@@ -10,7 +10,24 @@
 .pages {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  gap: var(--space-2);
+}
+
+.pages :global(.btn) {
+  min-width: var(--target-sm);
+  padding: 0 var(--space-2);
+}
+
+@media (max-width: 40rem) {
+  .wrap {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .pages {
+    justify-content: center;
+  }
 }
 
 .current {

@@ -40,20 +40,26 @@
 }
 
 .close {
+  display: flex;
   flex: none;
-  width: 32px;
-  height: 32px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px 0;
   border: 0;
   border-radius: var(--radius);
   background: transparent;
   color: var(--muted);
-  font-size: 1.5rem;
-  line-height: 1;
 }
 
 .close:hover {
   background: var(--bg);
   color: var(--text);
+}
+
+.close:active {
+  background: var(--press);
 }
 
 .body {
