@@ -11,7 +11,7 @@ export default function ErrorBanner({ message, onRetry }: Props) {
       <span>{message}</span>
       {onRetry && (
         <button type="button" className="btn btn-sm" onClick={onRetry}>
-          Retry
+          Try again
         </button>
       )}
     </div>

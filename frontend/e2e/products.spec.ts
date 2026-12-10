@@ -29,24 +29,26 @@ test("infinite scroll loads 8, 16, 20 without duplicates", async ({ page, reques
   const cards = page.getByRole("button", { name: /SKU E2E-/ });
   const scrollBottom = () => page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 
+  const second = page.waitForRequest(/\/products\?page=2&/);
+  const third = page.waitForRequest(/\/products\?page=3&/);
   await page.goto("/");
   await expect(cards).toHaveCount(8);
-  const second = page.waitForRequest(/\/products\?page=2&/);
   await scrollBottom();
   await second;
   expect(await cards.count()).toBe(8);
+  await expect(page.getByText("Showing 8 of 20 products")).toBeVisible();
 
   release2();
   await expect(cards).toHaveCount(16);
 
-  const third = page.waitForRequest(/\/products\?page=3&/);
   await scrollBottom();
   await third;
   expect(await cards.count()).toBe(16);
 
   release3();
   await expect(cards).toHaveCount(20);
-  await expect(page.getByText("No more products")).toBeVisible();
+  await expect(page.getByText("You have reached the end of the list.")).toBeVisible();
+  await expect(page.getByText("Showing 20 of 20 products")).toBeVisible();
 
   const texts = await cards.allInnerTexts();
   const skus = texts.map((t) => /SKU (\S+)/.exec(t)?.[1]);
@@ -139,4 +141,25 @@ test("imports from DummyJSON twice", async ({ page }, testInfo) => {
   await expect(importButton).toBeEnabled();
   await importButton.click();
   await expect(page.getByRole("status")).toContainText("Imported 0 new products, 194 skipped", { timeout: 45000 });
+});
+
+test("shows an inline error with Try again when the next page fails", async ({ page, request }) => {
+  await seedProducts(request, uniquePrefix(), 12);
+  let fail = true;
+  await page.route(/\/products\?page=2&/, async (route) => {
+    if (fail) await route.abort();
+    else await route.continue();
+  });
+  await page.goto("/");
+  const cards = page.getByRole("button", { name: /SKU E2E-/ });
+  await expect(cards).toHaveCount(8);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const alert = page.getByRole("alert").filter({ hasText: /\S/ });
+  await expect(alert).toContainText("Cannot reach the API");
+  await expect(cards).toHaveCount(8);
+  fail = false;
+  await alert.getByRole("button", { name: "Try again" }).click();
+  await expect(cards).toHaveCount(12);
+  await page.getByRole("button", { name: "Back to top" }).click();
+  await expect(page.getByRole("heading", { name: "Products" })).toBeFocused();
 });

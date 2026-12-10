@@ -29,3 +29,22 @@
 .sentinel {
   height: 1px;
 }
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 var(--space-5);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.more {
+  width: 100%;
+  max-width: 32rem;
+  text-align: left;
+}
